@@ -60,7 +60,7 @@ class MapParser:
         graph: Graph | None = None
 
         for line_number, raw_line in enumerate(lines, start=1):
-            line = raw_line.strip()
+            line = raw_line.split(" #", 1)[0].strip()
             if not line or line.startswith("#"):
                 continue
 
@@ -218,12 +218,11 @@ class MapParser:
         color = metadata.get("color")
 
         max_drones = 1
-        if "max_drones" in metadata:
-            parsed_cap = self._parse_positive_int(
+        is_hub = role == ZoneRole.HUB
+        if is_hub and "max_drones" in metadata:
+            max_drones = self._parse_positive_int(
                 metadata["max_drones"], "max_drones", line_number
             )
-            if role not in (ZoneRole.START, ZoneRole.END):
-                max_drones = parsed_cap
 
         return Zone(
             name=name,
