@@ -1,7 +1,6 @@
 """Entry point for the Fly-in drone routing simulation."""
 
 import argparse
-import math
 import os
 import sys
 
@@ -30,9 +29,9 @@ class FlyInApp:
             Process exit code (0 on success, non-zero on failure).
         """
         args = self._parser.parse_args(argv)
-        if not math.isfinite(args.delay) or args.delay < 0.0:
+        if not 0.0 <= args.delay <= 60.0:
             print(
-                "Error: --delay must be a finite non-negative number.",
+                "Error: --delay must be a number between 0 and 60.",
                 file=sys.stderr,
             )
             return 1
